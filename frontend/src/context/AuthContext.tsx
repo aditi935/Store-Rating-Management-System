@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   async function signup(data: Record<string, string>) {
-    await saveSession(await api<AuthResponse>('/auth/signup', {
+    await saveSession(await api<AuthResponse>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(data),
     }));

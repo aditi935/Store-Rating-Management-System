@@ -92,7 +92,7 @@ http://localhost:5173
 API runs at:
 
 ```text
-http://localhost:3000
+http://localhost:3001
 ```
 
 ## Useful Commands
@@ -130,14 +130,15 @@ npm run build --prefix frontend
 
 ## API Summary
 
-- `POST /auth/signup`
+- `POST /auth/register`
 - `POST /auth/login`
-- `PATCH /auth/password`
-- `GET /users/dashboard`
+- `PATCH /users/me/password`
+- `GET /dashboard/stats`
 - `POST /users`
 - `GET /users`
 - `GET /users/:id`
 - `POST /stores`
 - `GET /stores`
-- `GET /stores/owner/dashboard`
-- `PUT /ratings/:storeId`
+- `GET /owner/dashboard`
+- `POST /ratings`
+- `PATCH /ratings/:id`

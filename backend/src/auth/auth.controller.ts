@@ -13,6 +13,11 @@ export class AuthController {
     return this.auth.signup(dto);
   }
 
+  @Post('register')
+  register(@Body() dto: SignupDto) {
+    return this.auth.signup(dto);
+  }
+
   @Post('login')
   login(@Body() dto: LoginDto) {
     return this.auth.login(dto);

@@ -25,4 +25,14 @@ export class RatingsService {
     await this.ratings.save(rating);
     return { message: 'Rating saved', rating: await this.stores.presentStore(store, userId) };
   }
+
+  async updateByRatingId(userId: string, ratingId: string, dto: SubmitRatingDto) {
+    const rating = await this.ratings.findOneOrFail({
+      where: { id: ratingId, user: { id: userId } },
+      relations: ['store'],
+    });
+    rating.value = dto.value;
+    await this.ratings.save(rating);
+    return { message: 'Rating updated', rating: await this.stores.presentStore(rating.store, userId) };
+  }
 }

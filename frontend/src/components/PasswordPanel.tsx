@@ -10,7 +10,7 @@ export function PasswordPanel() {
     event.preventDefault();
     setMessage('');
     try {
-      await api('/auth/password', { method: 'PATCH', body: JSON.stringify({ currentPassword, newPassword }) });
+      await api('/users/me/password', { method: 'PATCH', body: JSON.stringify({ currentPassword, newPassword }) });
       setCurrentPassword('');
       setNewPassword('');
       setMessage('Password updated');

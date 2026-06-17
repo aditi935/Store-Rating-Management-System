@@ -26,7 +26,7 @@ export function UserPage() {
   useEffect(() => { load().catch((err) => setMessage(err.message)); }, [filters]);
 
   async function rate(storeId: string, value: number) {
-    await api(`/ratings/${storeId}`, { method: 'PUT', body: JSON.stringify({ value }) });
+    await api('/ratings', { method: 'POST', body: JSON.stringify({ storeId, value }) });
     setMessage('Rating saved');
     load();
   }

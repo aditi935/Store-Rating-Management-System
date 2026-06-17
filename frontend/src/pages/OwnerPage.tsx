@@ -14,7 +14,7 @@ export function OwnerPage() {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    api<OwnerDashboard>('/stores/owner/dashboard').then(setDashboard).catch((err) => setMessage(err.message));
+    api<OwnerDashboard>('/owner/dashboard').then(setDashboard).catch((err) => setMessage(err.message));
   }, []);
 
   return (

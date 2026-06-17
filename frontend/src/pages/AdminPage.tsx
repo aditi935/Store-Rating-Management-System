@@ -21,7 +21,7 @@ export function AdminPage() {
   async function load() {
     const qs = queryString(filters);
     const [dash, storeRows, userRows] = await Promise.all([
-      api<Dashboard>('/users/dashboard'),
+      api<Dashboard>('/dashboard/stats'),
       api<StoreRow[]>(`/stores${qs}`),
       api<UserRow[]>(`/users${qs}`),
     ]);
